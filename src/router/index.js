@@ -1,17 +1,19 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../components/Home.vue'
 import Auth from '../components/Auth.vue'
-import UserCenter from '../components/UserCenter.vue'
-import TaskPublish from '../components/TaskPublish.vue'
-import OrderList from '../components/OrderList.vue'
+import Admin from '../components/Admin.vue'
+import UserManagement from '../components/admin/UserManagement.vue'
+import FundManagement from '../components/admin/FundManagement.vue'
+import OrderAppeal from '../components/admin/OrderAppeal.vue'
+import SystemMonitor from '../components/admin/SystemMonitor.vue'
+import CampusManagement from '../components/admin/CampusManagement.vue'
+import TagManagement from '../components/admin/TagManagement.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
       path: '/',
-      name: 'Home',
-      component: Home
+      redirect: '/auth'
     },
     {
       path: '/auth',
@@ -19,19 +21,42 @@ const router = createRouter({
       component: Auth
     },
     {
-      path: '/user-center',
-      name: 'UserCenter',
-      component: UserCenter
-    },
-    {
-      path: '/task-publish',
-      name: 'TaskPublish',
-      component: TaskPublish
-    },
-    {
-      path: '/orders',
-      name: 'OrderList', 
-      component: OrderList
+      path: '/admin',
+      name: 'Admin',
+      component: Admin,
+      redirect: '/admin/user-management',
+      children: [
+        {
+          path: 'user-management',
+          name: 'UserManagement',
+          component: UserManagement
+        },
+        {
+          path: 'fund-management',
+          name: 'FundManagement',
+          component: FundManagement
+        },
+        {
+          path: 'order-appeal',
+          name: 'OrderAppeal',
+          component: OrderAppeal
+        },
+        {
+          path: 'system-monitor',
+          name: 'SystemMonitor',
+          component: SystemMonitor
+        },
+        {
+          path: 'campus-management',
+          name: 'CampusManagement',
+          component: CampusManagement
+        },
+        {
+          path: 'tag-management',
+          name: 'TagManagement',
+          component: TagManagement
+        }
+      ]
     }
   ]
 })

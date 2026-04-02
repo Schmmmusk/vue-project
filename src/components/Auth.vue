@@ -1,83 +1,50 @@
 <template>
   <div class="auth-container">
     <div class="auth-header">
-      <h1>校园跑腿平台</h1>
-      <router-link to="/" class="back-home">← 返回首页</router-link>
-    </div>
-    
-    <div class="auth-tabs">
-      <button 
-        @click="activeTab = 'login'" 
-        :class="{ active: activeTab === 'login' }"
-      >
-        登录
-      </button>
-      <button 
-        @click="activeTab = 'register'" 
-        :class="{ active: activeTab === 'register' }"
-      >
-        注册
-      </button>
+      <h1>校园跑腿平台后台管理系统</h1>
+      <p>请使用管理员账户登录</p>
     </div>
 
     <div class="auth-form">
-      <!-- 登录表单 -->
-      <form v-if="activeTab === 'login'" @submit.prevent="handleLogin">
+      <form @submit.prevent="handleLogin">
         <div class="form-group">
           <label>用户名</label>
-          <input type="text" placeholder="请输入用户名">
+          <input type="text" v-model="username" placeholder="请输入用户名" required>
         </div>
         <div class="form-group">
           <label>密码</label>
-          <input type="password" placeholder="请输入密码">
+          <input type="password" v-model="password" placeholder="请输入密码" required>
         </div>
         <button type="submit">登录</button>
       </form>
-
-      <!-- 注册表单 -->
-      <form v-if="activeTab === 'register'" @submit.prevent="handleRegister">
-        <div class="form-group">
-          <label>用户名</label>
-          <input type="text" placeholder="请输入用户名">
-        </div>
-        <div class="form-group">
-          <label>密码</label>
-          <input type="password" placeholder="请输入密码">
-        </div>
-        <div class="form-group">
-          <label>确认密码</label>
-          <input type="password" placeholder="请再次输入密码">
-        </div>
-        <div class="form-group">
-          <label>手机号</label>
-          <input type="tel" placeholder="请输入手机号">
-        </div>
-        <button type="submit">注册</button>
-      </form>
+      <div v-if="message" class="message" :class="{ error: isError }">
+        {{ message }}
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-import { RouterLink } from 'vue-router'
-
 export default {
   data() {
     return {
-      activeTab: 'login'
+      username: '',
+      password: '',
+      message: '',
+      isError: false
     }
-  },
-  components: {
-    RouterLink
   },
   methods: {
     handleLogin() {
-      // 预留登录逻辑接口
-      console.log('登录功能预留')
-    },
-    handleRegister() {
-      // 预留注册逻辑接口
-      console.log('注册功能预留')
+      // 模拟身份校验
+      if (this.username === 'admin' && this.password === 'admin123') {
+        // 管理员，跳转到后台管理页面
+        this.$router.push('/admin')
+      } else {
+        // 普通用户，提示转到微信小程序
+        this.message = '请转到微信小程序登录'
+        this.isError = true
+      }
     }
   }
 }
@@ -99,26 +66,13 @@ export default {
   color: #2c3e50;
 }
 
-.auth-tabs {
-  display: flex;
-  margin-bottom: 20px;
-  border-bottom: 1px solid #eee;
-}
-
-.auth-tabs button {
-  flex: 1;
-  padding: 10px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  outline: none;
-  font-size: 16px;
-  transition: all 0.3s;
-}
-
-.auth-tabs button.active {
+.auth-header h1 {
   color: #27ae60;
-  border-bottom: 2px solid #27ae60;
+  margin-bottom: 10px;
+}
+
+.auth-header p {
+  color: #6c757d;
 }
 
 .form-group {
@@ -156,26 +110,17 @@ button[type="submit"]:hover {
   background-color: #2ecc71;
 }
 
-/* 校园风格配色 */
-.auth-header h1 {
-  color: #27ae60;
-  position: relative;
+.message {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 500;
 }
 
-.auth-tabs button:hover {
-  color: #27ae60;
-}
-
-.back-home {
-  display: block;
-  margin-top: 15px;
-  color: #27ae60;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.back-home:hover {
-  text-decoration: underline;
-  color: #2ecc71;
+.message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
 }
 </style>
