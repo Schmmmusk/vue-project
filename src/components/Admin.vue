@@ -58,7 +58,7 @@
     <!-- 主内容区 -->
     <div class="main-content">
       <div class="content-header">
-        <h3>{{ currentRouteName }}</h3>
+        <h3>后台管理</h3>
         <div class="user-info">
           管理员：admin
         </div>
@@ -73,11 +73,6 @@
 <script>
 export default {
   name: 'Admin',
-  computed: {
-    currentRouteName() {
-      return this.$route.name || '后台管理'
-    }
-  },
   methods: {
     logout() {
       // 退出登录，跳转到登录页面
