@@ -6,6 +6,9 @@ node_modules
 # local env files
 .env.local
 .env.*.local
+api_documentation.md
+.# user_feedback.md
+src/components/HelloWorld.vue
 
 # Log files
 npm-debug.log*
