@@ -30,16 +30,17 @@ export default {
 }
 
 .card {
-  background-color: #f8f9fa;
-  border: 1px solid #dee2e6;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 8px;
   padding: 20px;
   margin-bottom: 20px;
+  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .card h3 {
   margin-top: 0;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .card ul {
@@ -48,22 +49,24 @@ export default {
 
 .card li {
   margin-bottom: 8px;
+  color: var(--text-secondary);
 }
 
 .note {
   margin-top: 15px;
   padding: 10px;
-  background-color: #fff3cd;
-  border: 1px solid #ffeaa7;
+  background-color: var(--warning-bg);
+  border: 1px solid var(--warning-border);
   border-radius: 4px;
-  color: #856404;
+  color: var(--warning-text);
 }
 
 .placeholder {
   padding: 40px;
   text-align: center;
-  background-color: #e9ecef;
+  background-color: var(--bg-tertiary);
   border-radius: 8px;
-  color: #6c757d;
+  color: var(--text-secondary);
+  transition: background-color 0.3s, color 0.3s;
 }
 </style>

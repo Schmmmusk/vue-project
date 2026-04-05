@@ -21,17 +21,28 @@
         {{ message }}
       </div>
     </div>
+    
+    <!-- 主题切换按钮 - 右下角 -->
+    <button class="theme-toggle" @click="toggleTheme">
+      {{ currentTheme === 'light' ? '🌙' : '☀️' }}
+    </button>
   </div>
 </template>
 
 <script>
 export default {
+  inject: ['theme', 'toggleTheme'],
   data() {
     return {
       username: '',
       password: '',
       message: '',
       isError: false
+    }
+  },
+  computed: {
+    currentTheme() {
+      return this.theme ? this.theme() : 'light'
     }
   },
   methods: {
@@ -57,22 +68,25 @@ export default {
   padding: 30px;
   border-radius: 10px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-  background-color: #f8f9fa;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  position: relative;
+  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .auth-header {
   text-align: center;
   margin-bottom: 30px;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .auth-header h1 {
-  color: #27ae60;
+  color: var(--primary-color);
   margin-bottom: 10px;
 }
 
 .auth-header p {
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .form-group {
@@ -83,21 +97,29 @@ export default {
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-primary);
 }
 
 .form-group input {
   width: 100%;
   padding: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--input-border);
   border-radius: 4px;
   font-size: 16px;
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
 }
 
 button[type="submit"] {
   width: 100%;
   padding: 12px;
-  background-color: #27ae60;
+  background-color: var(--primary-color);
   color: white;
   border: none;
   border-radius: 4px;
@@ -107,7 +129,7 @@ button[type="submit"] {
 }
 
 button[type="submit"]:hover {
-  background-color: #2ecc71;
+  background-color: var(--primary-hover);
 }
 
 .message {
@@ -116,11 +138,41 @@ button[type="submit"]:hover {
   border-radius: 4px;
   text-align: center;
   font-weight: 500;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .message.error {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+}
+
+/* 主题切换按钮样式 */
+.theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s, transform 0.2s;
+  z-index: 1000;
+}
+
+.theme-toggle:hover {
+  background-color: var(--primary-hover);
+  transform: scale(1.1);
 }
 </style>

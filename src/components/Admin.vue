@@ -59,8 +59,14 @@
     <div class="main-content">
       <div class="content-header">
         <h3>后台管理</h3>
-        <div class="user-info">
-          管理员：admin
+        <div class="header-right">
+          <div class="user-info">
+            管理员：admin
+          </div>
+          <!-- 主题切换按钮 -->
+          <button class="theme-toggle" @click="toggleTheme" :title="currentTheme === 'light' ? '切换到深色模式' : '切换到浅色模式'">
+            {{ currentTheme === 'light' ? '🌙' : '☀️' }}
+          </button>
         </div>
       </div>
       <div class="content-body">
@@ -73,6 +79,12 @@
 <script>
 export default {
   name: 'Admin',
+  inject: ['theme', 'toggleTheme'],
+  computed: {
+    currentTheme() {
+      return this.theme ? this.theme() : 'light'
+    }
+  },
   methods: {
     logout() {
       // 退出登录，跳转到登录页面
@@ -91,28 +103,29 @@ export default {
 
 .sidebar {
   width: 250px;
-  background-color: #2c3e50;
-  color: #ecf0f1;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
   display: flex;
   flex-direction: column;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .sidebar-header {
   padding: 20px;
-  border-bottom: 1px solid #34495e;
+  border-bottom: 1px solid var(--border-color);
   text-align: center;
 }
 
 .sidebar-header h2 {
   margin: 0;
   font-size: 1.5rem;
-  color: #27ae60;
+  color: var(--primary-color);
 }
 
 .sidebar-header p {
   margin: 5px 0 0;
   font-size: 0.9rem;
-  color: #bdc3c7;
+  color: var(--text-tertiary);
 }
 
 .sidebar-nav {
@@ -134,17 +147,17 @@ export default {
 .sidebar-nav a {
   display: block;
   padding: 12px 20px;
-  color: #ecf0f1;
+  color: var(--sidebar-text);
   text-decoration: none;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .sidebar-nav a:hover {
-  background-color: #34495e;
+  background-color: var(--sidebar-hover);
 }
 
 .sidebar-nav a.active {
-  background-color: #27ae60;
+  background-color: var(--sidebar-active);
   color: white;
 }
 
@@ -154,7 +167,7 @@ export default {
 
 .submenu {
   padding-left: 30px;
-  background-color: #1a252f;
+  background-color: var(--bg-tertiary);
 }
 
 .submenu li {
@@ -164,22 +177,22 @@ export default {
 .submenu a {
   padding: 8px 20px;
   font-size: 0.9rem;
-  color: #bdc3c7;
+  color: var(--text-tertiary);
 }
 
 .submenu a:hover {
-  background-color: #2c3e50;
+  background-color: var(--sidebar-hover);
 }
 
 .sidebar-footer {
   padding: 20px;
-  border-top: 1px solid #34495e;
+  border-top: 1px solid var(--border-color);
 }
 
 .sidebar-footer button {
   width: 100%;
   padding: 10px;
-  background-color: #e74c3c;
+  background-color: var(--error-color, #e74c3c);
   color: white;
   border: none;
   border-radius: 4px;
@@ -188,7 +201,7 @@ export default {
 }
 
 .sidebar-footer button:hover {
-  background-color: #c0392b;
+  background-color: var(--error-hover, #c0392b);
 }
 
 .main-content {
@@ -200,26 +213,56 @@ export default {
 
 .content-header {
   padding: 20px;
-  background-color: #f8f9fa;
-  border-bottom: 1px solid #dee2e6;
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .content-header h3 {
   margin: 0;
-  color: #2c3e50;
+  color: var(--header-text);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 .user-info {
-  color: #6c757d;
+  color: var(--text-secondary);
+}
+
+/* 主题切换按钮样式 */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--primary-hover);
+  transform: scale(1.1);
 }
 
 .content-body {
   flex: 1;
   padding: 20px;
   overflow-y: auto;
-  background-color: #fff;
+  background-color: var(--content-bg);
+  color: var(--content-text);
+  transition: background-color 0.3s, color 0.3s;
 }
 </style>
